@@ -4,13 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
+import BottomNav from "../components/BottomNav";
 
 const moods = [
-  { emoji: "😄", label: "Amazing", value: 5, color: "#e9c46a" },
-  { emoji: "🙂", label: "Good", value: 4, color: "#52d88a" },
-  { emoji: "😐", label: "Okay", value: 3, color: "#4f9cf9" },
-  { emoji: "😔", label: "Low", value: 2, color: "#c9184a" },
-  { emoji: "😢", label: "Awful", value: 1, color: "#9b2335" },
+  { emoji: "😄", label: "Amazing", value: 5, color: "var(--primary)", bg: "var(--primary-subtle)" },
+  { emoji: "🙂", label: "Good", value: 4, color: "var(--accent-teal)", bg: "var(--accent-teal-subtle)" },
+  { emoji: "😐", label: "Okay", value: 3, color: "var(--accent-blue)", bg: "var(--accent-blue-subtle)" },
+  { emoji: "😔", label: "Low", value: 2, color: "var(--accent-coral)", bg: "var(--accent-coral-subtle)" },
+  { emoji: "😢", label: "Awful", value: 1, color: "#D45555", bg: "rgba(212, 85, 85, 0.08)" },
 ];
 
 const feelings = [
@@ -41,33 +42,76 @@ export default function MoodPage() {
     setSaving(false);
   }
 
+  // Step indicator
+  const steps = ["mood", "feelings", "note"];
+  const currentStepIndex = steps.indexOf(step);
+
   return (
     <main style={{
-      background: "#12090f", minHeight: "100vh",
-      padding: "24px 16px"
+      background: "var(--bg-main)", minHeight: "100vh",
+      padding: "0 0 120px",
+      position: "relative", overflow: "hidden",
     }}>
-      <div style={{ maxWidth: 520, margin: "0 auto" }}>
+      {/* Decorative blobs */}
+      <div className="blob blob-sage" style={{ width: 300, height: 300, top: -80, right: -80 }} />
+      <div className="blob blob-green" style={{ width: 250, height: 250, bottom: 100, left: -60 }} />
 
-        {/* Header */}
-        <div style={{
-          display: "flex", alignItems: "center",
-          gap: 12, marginBottom: 40
+      {/* Header */}
+      <div style={{
+        padding: "16px 20px",
+        display: "flex", alignItems: "center",
+        gap: 12, borderBottom: "1px solid var(--border-subtle)",
+        position: "sticky", top: 0, zIndex: 10,
+        background: "rgba(245, 247, 245, 0.9)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+      }}>
+        <button
+          onClick={() => router.back()}
+          className="btn btn-icon"
+          style={{ width: 36, height: 36, borderRadius: 10 }}
+        >
+          <ArrowLeft size={18} />
+        </button>
+        <h1 style={{
+          fontSize: 20,
+          fontFamily: "var(--font-heading)",
+          fontWeight: 400,
+          color: "var(--text-primary)",
         }}>
-          <button
-            onClick={() => router.back()}
+          How are you feeling?
+        </h1>
+      </div>
+
+      <div className="container-narrow" style={{ paddingTop: 24, position: "relative", zIndex: 1 }}>
+
+        {/* Step progress — only show during active steps */}
+        {step !== "done" && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             style={{
-              background: "none", border: "none",
-              cursor: "pointer", color: "#9d8a96",
-              display: "flex", alignItems: "center", padding: 4
-            }}>
-            <ArrowLeft size={20} />
-          </button>
-          <h1 style={{
-            fontSize: 20, fontWeight: 700, color: "#fce4ec"
-          }}>
-            How are you feeling?
-          </h1>
-        </div>
+              display: "flex", gap: 8, marginBottom: 32,
+              justifyContent: "center",
+            }}
+          >
+            {steps.map((s, i) => (
+              <div
+                key={s}
+                style={{
+                  height: 4,
+                  flex: 1,
+                  maxWidth: 80,
+                  borderRadius: 2,
+                  background: i <= currentStepIndex
+                    ? "var(--primary)"
+                    : "var(--border-light)",
+                  transition: "background 0.3s ease",
+                }}
+              />
+            ))}
+          </motion.div>
+        )}
 
         <AnimatePresence mode="wait">
 
@@ -77,19 +121,17 @@ export default function MoodPage() {
               key="mood"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}>
-
+              exit={{ opacity: 0, y: -20 }}
+            >
               <p style={{
-                color: "#9d8a96", fontSize: 15,
-                marginBottom: 32, lineHeight: 1.6
+                color: "var(--text-secondary)", fontSize: 16,
+                marginBottom: 28, lineHeight: 1.65,
               }}>
                 Take a second to check in with yourself.
                 How would you describe today?
               </p>
 
-              <div style={{
-                display: "flex", flexDirection: "column", gap: 12
-              }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {moods.map((mood) => (
                   <motion.button
                     key={mood.value}
@@ -99,23 +141,25 @@ export default function MoodPage() {
                       setSelectedMood(mood);
                       setStep("feelings");
                     }}
+                    className="card card-interactive"
                     style={{
                       display: "flex", alignItems: "center", gap: 16,
-                      padding: "18px 20px", borderRadius: 16,
-                      background: "#1c1018",
-                      border: `1px solid rgba(${mood.value === 5 ? "233,196,106" : "255,255,255"},0.08)`,
-                      cursor: "pointer", textAlign: "left",
-                      transition: "all 0.2s ease"
-                    }}>
-                    <span style={{ fontSize: 32 }}>{mood.emoji}</span>
-                    <div>
+                      padding: "18px 22px", borderRadius: "var(--radius-lg)",
+                      textAlign: "left",
+                      width: "100%",
+                    }}
+                  >
+                    <span style={{ fontSize: 36 }}>{mood.emoji}</span>
+                    <div style={{ flex: 1 }}>
                       <div style={{
                         fontWeight: 600, fontSize: 16,
-                        color: "#fce4ec", marginBottom: 2
+                        color: "var(--text-primary)",
+                        fontFamily: "var(--font-accent)",
+                        marginBottom: 2,
                       }}>
                         {mood.label}
                       </div>
-                      <div style={{ fontSize: 13, color: "#6b5a63" }}>
+                      <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
                         {mood.value === 5 && "Everything feels great today"}
                         {mood.value === 4 && "Doing pretty well overall"}
                         {mood.value === 3 && "Getting through the day"}
@@ -124,9 +168,9 @@ export default function MoodPage() {
                       </div>
                     </div>
                     <div style={{
-                      marginLeft: "auto", width: 10, height: 10,
-                      borderRadius: "50%", background: mood.color,
-                      flexShrink: 0
+                      width: 12, height: 12, borderRadius: "50%",
+                      background: mood.color, flexShrink: 0,
+                      boxShadow: `0 0 10px ${mood.bg}`,
                     }} />
                   </motion.button>
                 ))}
@@ -140,44 +184,47 @@ export default function MoodPage() {
               key="feelings"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}>
-
+              exit={{ opacity: 0, y: -20 }}
+            >
               {/* Selected mood recap */}
-              <div style={{
+              <div className="card" style={{
                 display: "flex", alignItems: "center", gap: 12,
-                padding: "14px 18px", borderRadius: 14,
-                background: "#1c1018",
-                border: "1px solid rgba(233,196,106,0.1)",
-                marginBottom: 28
+                padding: "14px 18px", borderRadius: "var(--radius-md)",
+                marginBottom: 28,
               }}>
                 <span style={{ fontSize: 28 }}>{selectedMood?.emoji}</span>
                 <div>
-                  <div style={{ color: "#fce4ec", fontWeight: 600, fontSize: 15 }}>
+                  <div style={{
+                    color: "var(--text-primary)",
+                    fontWeight: 600, fontSize: 15,
+                    fontFamily: "var(--font-accent)",
+                  }}>
                     Feeling {selectedMood?.label}
                   </div>
                   <button
                     onClick={() => setStep("mood")}
                     style={{
                       background: "none", border: "none",
-                      color: "#ff8fa3", fontSize: 12,
-                      cursor: "pointer", padding: 0
-                    }}>
+                      color: "var(--primary)", fontSize: 12,
+                      cursor: "pointer", padding: 0, fontWeight: 500,
+                    }}
+                  >
                     Change
                   </button>
                 </div>
               </div>
 
               <p style={{
-                color: "#9d8a96", fontSize: 15,
-                marginBottom: 20, lineHeight: 1.6
+                color: "var(--text-secondary)", fontSize: 16,
+                marginBottom: 20, lineHeight: 1.65,
               }}>
-                What's contributing to this feeling?
+                What&apos;s contributing to this feeling?
                 Pick all that apply.
               </p>
 
               <div style={{
                 display: "flex", flexWrap: "wrap", gap: 10,
-                marginBottom: 32
+                marginBottom: 32,
               }}>
                 {feelings.map(f => (
                   <motion.button
@@ -185,18 +232,24 @@ export default function MoodPage() {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => toggleFeeling(f)}
                     style={{
-                      padding: "9px 18px", borderRadius: 20,
-                      fontSize: 14, cursor: "pointer",
+                      padding: "10px 20px",
+                      borderRadius: "var(--radius-full)",
+                      fontSize: 14,
+                      cursor: "pointer",
+                      fontFamily: "var(--font-body)",
                       border: selectedFeelings.includes(f)
-                        ? "1px solid rgba(201,24,74,0.5)"
-                        : "1px solid rgba(255,255,255,0.08)",
+                        ? "1.5px solid var(--primary)"
+                        : "1.5px solid var(--border-light)",
                       background: selectedFeelings.includes(f)
-                        ? "rgba(201,24,74,0.15)"
-                        : "#1c1018",
+                        ? "var(--primary-subtle)"
+                        : "var(--bg-card)",
                       color: selectedFeelings.includes(f)
-                        ? "#ff8fa3" : "#9d8a96",
-                      transition: "all 0.2s ease"
-                    }}>
+                        ? "var(--primary)" : "var(--text-secondary)",
+                      fontWeight: selectedFeelings.includes(f) ? 600 : 400,
+                      transition: "all 0.2s ease",
+                      boxShadow: selectedFeelings.includes(f) ? "var(--shadow-xs)" : "none",
+                    }}
+                  >
                     {f}
                   </motion.button>
                 ))}
@@ -204,14 +257,9 @@ export default function MoodPage() {
 
               <button
                 onClick={() => setStep("note")}
-                style={{
-                  width: "100%", padding: "14px",
-                  borderRadius: 14,
-                  background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-                  color: "white", border: "none",
-                  cursor: "pointer", fontSize: 15, fontWeight: 600,
-                  boxShadow: "0 8px 24px rgba(201,24,74,0.3)"
-                }}>
+                className="btn btn-primary"
+                style={{ width: "100%" }}
+              >
                 Continue →
               </button>
             </motion.div>
@@ -223,11 +271,11 @@ export default function MoodPage() {
               key="note"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}>
-
+              exit={{ opacity: 0, y: -20 }}
+            >
               <p style={{
-                color: "#9d8a96", fontSize: 15,
-                marginBottom: 20, lineHeight: 1.6
+                color: "var(--text-secondary)", fontSize: 16,
+                marginBottom: 20, lineHeight: 1.65,
               }}>
                 Anything you want to add? Even a few words help
                 you understand your patterns over time.
@@ -239,43 +287,30 @@ export default function MoodPage() {
                 placeholder="What's on your mind today... (optional)"
                 rows={5}
                 style={{
-                  width: "100%", borderRadius: 14,
-                  padding: "14px 16px", resize: "none",
-                  background: "#1c1018",
-                  border: "1px solid rgba(233,196,106,0.1)",
-                  color: "#fce4ec", fontSize: 14,
-                  lineHeight: 1.6, outline: "none",
-                  fontFamily: "inherit", marginBottom: 20
+                  width: "100%",
+                  borderRadius: "var(--radius-lg)",
+                  padding: "16px 18px",
+                  resize: "none",
+                  marginBottom: 20,
+                  fontSize: 15,
+                  lineHeight: 1.65,
                 }}
               />
 
               <div style={{ display: "flex", gap: 10 }}>
                 <button
                   onClick={() => setStep("feelings")}
-                  style={{
-                    flex: 1, padding: "14px",
-                    borderRadius: 14,
-                    background: "#1c1018",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    color: "#9d8a96", cursor: "pointer",
-                    fontSize: 15
-                  }}>
+                  className="btn btn-secondary"
+                  style={{ flex: 1 }}
+                >
                   Back
                 </button>
                 <button
                   onClick={saveMood}
                   disabled={saving}
-                  style={{
-                    flex: 2, padding: "14px",
-                    borderRadius: 14,
-                    background: saving
-                      ? "#2d1520"
-                      : "linear-gradient(135deg,#c9184a,#e9c46a)",
-                    color: saving ? "#6b5a63" : "white",
-                    border: "none", cursor: saving ? "not-allowed" : "pointer",
-                    fontSize: 15, fontWeight: 600,
-                    boxShadow: saving ? "none" : "0 8px 24px rgba(201,24,74,0.3)"
-                  }}>
+                  className="btn btn-primary"
+                  style={{ flex: 2 }}
+                >
                   {saving ? "Saving..." : "Save check-in ✓"}
                 </button>
               </div>
@@ -288,31 +323,36 @@ export default function MoodPage() {
               key="done"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              style={{ textAlign: "center", paddingTop: 40 }}>
-
+              style={{ textAlign: "center", paddingTop: 40 }}
+            >
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", delay: 0.2 }}
                 style={{
                   width: 80, height: 80, borderRadius: "50%",
-                  background: "linear-gradient(135deg,#c9184a,#e9c46a)",
+                  background: "linear-gradient(135deg, var(--primary), var(--accent-teal))",
                   display: "flex", alignItems: "center",
-                  justifyContent: "center", margin: "0 auto 24px"
-                }}>
+                  justifyContent: "center", margin: "0 auto 24px",
+                  boxShadow: "0 8px 28px rgba(45, 139, 95, 0.25)",
+                }}
+              >
                 <Check size={36} color="white" strokeWidth={3} />
               </motion.div>
 
               <h2 style={{
-                fontSize: 24, fontWeight: 700,
-                color: "#fce4ec", marginBottom: 10
+                fontSize: 26,
+                fontFamily: "var(--font-heading)",
+                fontWeight: 400,
+                color: "var(--text-primary)",
+                marginBottom: 10,
               }}>
-                Check-in saved 💛
+                Check-in saved 🌿
               </h2>
               <p style={{
-                color: "#9d8a96", fontSize: 15,
+                color: "var(--text-secondary)", fontSize: 16,
                 lineHeight: 1.7, marginBottom: 36,
-                maxWidth: 320, margin: "0 auto 36px"
+                maxWidth: 320, margin: "0 auto 36px",
               }}>
                 You showed up for yourself today.
                 That matters more than you know.
@@ -321,14 +361,9 @@ export default function MoodPage() {
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <button
                   onClick={() => router.push("/chat")}
-                  style={{
-                    width: "100%", padding: "14px",
-                    borderRadius: 14,
-                    background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-                    color: "white", border: "none",
-                    cursor: "pointer", fontSize: 15, fontWeight: 600,
-                    boxShadow: "0 8px 24px rgba(201,24,74,0.3)"
-                  }}>
+                  className="btn btn-primary"
+                  style={{ width: "100%" }}
+                >
                   Talk to MindEase about it
                 </button>
                 <button
@@ -338,13 +373,9 @@ export default function MoodPage() {
                     setSelectedFeelings([]);
                     setNote("");
                   }}
-                  style={{
-                    width: "100%", padding: "14px",
-                    borderRadius: 14,
-                    background: "#1c1018",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    color: "#9d8a96", cursor: "pointer", fontSize: 15
-                  }}>
+                  className="btn btn-secondary"
+                  style={{ width: "100%" }}
+                >
                   Log another check-in
                 </button>
               </div>
@@ -352,6 +383,8 @@ export default function MoodPage() {
           )}
         </AnimatePresence>
       </div>
+
+      <BottomNav />
     </main>
   );
 }

@@ -2,10 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   MessageCircle, BarChart2, BookOpen,
-  Moon, Shield, Globe, ArrowRight, Sparkles
+  Moon, Shield, ArrowRight, Heart,
+  Smile, Frown, Meh, SmilePlus, Leaf
 } from "lucide-react";
+import Navbar from "./components/Navbar";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -13,298 +16,345 @@ export default function LandingPage() {
   const features = [
     {
       icon: <MessageCircle size={22} />,
-      title: "AI Conversations",
-      desc: "Talk freely anytime. MindEase listens without judgment.",
-      color: "rgba(201,24,74,0.12)",
-      iconColor: "#ff8fa3"
+      title: "AI Chat Support",
+      desc: "Talk to our AI companion anytime you need someone to listen.",
+      color: "var(--primary)",
+      bg: "var(--primary-subtle)",
     },
     {
       icon: <BarChart2 size={22} />,
       title: "Mood Tracking",
-      desc: "Daily check-ins that reveal your emotional patterns.",
-      color: "rgba(233,196,106,0.1)",
-      iconColor: "#e9c46a"
+      desc: "Track your mood daily and discover patterns over time.",
+      color: "var(--accent-coral)",
+      bg: "var(--accent-coral-subtle)",
     },
     {
       icon: <BookOpen size={22} />,
-      title: "Journaling",
-      desc: "Private reflections with AI-powered insights.",
-      color: "rgba(201,24,74,0.12)",
-      iconColor: "#ff8fa3"
+      title: "Journal",
+      desc: "Write your thoughts and reflect on your feelings privately.",
+      color: "var(--accent-blue)",
+      bg: "var(--accent-blue-subtle)",
     },
     {
       icon: <Moon size={22} />,
-      title: "Late Night Mode",
-      desc: "Calm support when nights get heavy.",
-      color: "rgba(233,196,106,0.1)",
-      iconColor: "#e9c46a"
+      title: "Guided Relaxation",
+      desc: "Breathing exercises, meditations and tools to help you relax.",
+      color: "var(--accent-pink)",
+      bg: "var(--accent-pink-subtle)",
     },
     {
       icon: <Shield size={22} />,
-      title: "Private & Safe",
-      desc: "Anonymous usage supported. Your data stays yours.",
-      color: "rgba(201,24,74,0.12)",
-      iconColor: "#ff8fa3"
+      title: "Private & Secure",
+      desc: "Your data is always protected. Anonymous usage supported.",
+      color: "var(--accent-teal)",
+      bg: "var(--accent-teal-subtle)",
     },
-    {
-      icon: <Globe size={22} />,
-      title: "5 Languages",
-      desc: "English, Pidgin, Hausa, Yoruba & Igbo.",
-      color: "rgba(233,196,106,0.1)",
-      iconColor: "#e9c46a"
-    }
   ];
 
   return (
-    <main style={{ background: "#12090f", minHeight: "100vh" }}>
+    <main style={{ background: "var(--bg-main)", minHeight: "100vh", position: "relative", overflow: "hidden" }}>
 
-      {/* Navbar */}
-      <nav style={{
-        position: "fixed", top: 0, width: "100%", zIndex: 50,
-        background: "rgba(18,9,15,0.92)",
-        backdropFilter: "blur(16px)",
-        borderBottom: "1px solid rgba(233,196,106,0.06)"
-      }}>
-        <div className="nav-inner" style={{
-          maxWidth: 1100, margin: "0 auto",
-          padding: "16px 32px",
-          display: "flex", alignItems: "center", justifyContent: "space-between"
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{
-              width: 36, height: 36, borderRadius: 10,
-              background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-              display: "flex", alignItems: "center",
-              justifyContent: "center", fontSize: 18
-            }}>🧠</div>
-            <span style={{
-              fontWeight: 700, fontSize: 18,
-              background: "linear-gradient(135deg,#ff8fa3,#e9c46a)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent"
-            }}>MindEase</span>
-          </div>
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            <button
-              onClick={() => router.push("/login")}
-              style={{
-                background: "none", border: "none", cursor: "pointer",
-                color: "#9d8a96", fontSize: 14, padding: "8px 16px"
-              }}>
-              Sign in
-            </button>
-            <button
-              onClick={() => router.push("/signup")}
-              style={{
-                padding: "10px 22px", borderRadius: 22,
-                fontSize: 14, fontWeight: 600,
-                background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-                color: "white", border: "none", cursor: "pointer",
-                boxShadow: "0 6px 20px rgba(201,24,74,0.3)"
-              }}>
-              Get Started
-            </button>
-          </div>
-        </div>
-      </nav>
+      {/* Decorative blobs */}
+      <div className="blob blob-green" style={{ width: 500, height: 500, top: -150, right: -150 }} />
+      <div className="blob blob-sage" style={{ width: 400, height: 400, bottom: 100, left: -120 }} />
+      <div className="blob blob-teal" style={{ width: 350, height: 350, top: "60%", left: "50%" }} />
 
-      {/* Hero */}
-      <section style={{ padding: "140px 24px 80px", textAlign: "center" }}>
-        <div style={{ maxWidth: 640, margin: "0 auto" }}>
+      <Navbar showAuth />
+
+      {/* ─── Hero Section (Split Layout) ─── */}
+      <section style={{ paddingTop: 80, position: "relative", zIndex: 1 }}>
+        <div className="hero-split">
+
+          {/* LEFT — Text content */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            className="hero-left"
+            initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}>
-
+            transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+          >
             {/* Badge */}
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: 8,
-              background: "rgba(233,196,106,0.08)",
-              border: "1px solid rgba(233,196,106,0.2)",
-              padding: "7px 18px", borderRadius: 20, marginBottom: 32
-            }}>
-              <Sparkles size={13} color="#e9c46a" />
-              <span style={{ color: "#e9c46a", fontSize: 13 }}>
-                Built for Nigeria & Africa
-              </span>
+            <div className="badge badge-green" style={{ marginBottom: 28 }}>
+              <Heart size={13} />
+              <span>Your mental wellness matters</span>
             </div>
 
             {/* Headline */}
-            <h1 className="hero-title" style={{
-              fontSize: 54, fontWeight: 800, lineHeight: 1.12,
-              marginBottom: 20, letterSpacing: "-0.5px", color: "#fce4ec"
-            }}>
-              You don't have to<br />
-              <span style={{
-                background: "linear-gradient(135deg,#ff8fa3,#e9c46a,#ff8fa3)",
-                backgroundSize: "200%",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent"
-              }}>
-                carry it alone
+            <h1
+              className="hero-title"
+              style={{
+                fontSize: 52,
+                fontFamily: "var(--font-heading)",
+                fontWeight: 400,
+                lineHeight: 1.15,
+                marginBottom: 20,
+                letterSpacing: "-1px",
+                color: "var(--text-primary)",
+              }}
+            >
+              Your safe space<br />
+              to pause, reflect,<br />
+              <span className="gradient-text" style={{ fontSize: 52, fontFamily: "var(--font-heading)", fontStyle: "italic" }}>
+                and grow.
               </span>
             </h1>
 
+            {/* Description */}
             <p style={{
-              color: "#9d8a96", fontSize: 17, lineHeight: 1.75,
-              margin: "0 auto 40px", maxWidth: 420
+              color: "var(--text-secondary)",
+              fontSize: 17,
+              lineHeight: 1.75,
+              marginBottom: 36,
+              maxWidth: 440,
             }}>
-              MindEase is your warm, private emotional companion.
-              Talk freely, track your mood, and find calm — any time,
-              in your language.
+              MindEase is your AI companion for better mental wellbeing.
+              Chat, track your mood, journal your thoughts and
+              build healthy habits — anytime, anywhere.
             </p>
 
             {/* CTAs */}
             <div className="hero-buttons" style={{
-              display: "flex", gap: 14, justifyContent: "center",
-              flexWrap: "wrap", marginBottom: 64
+              display: "flex", gap: 14,
+              flexWrap: "wrap", marginBottom: 48,
             }}>
               <button
                 onClick={() => router.push("/signup")}
-                style={{
-                  padding: "15px 36px", borderRadius: 28,
-                  fontSize: 16, fontWeight: 700,
-                  background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-                  color: "white", border: "none", cursor: "pointer",
-                  boxShadow: "0 8px 24px rgba(201,24,74,0.3)",
-                  display: "flex", alignItems: "center", gap: 8
-                }}>
-                Start for free
+                className="btn btn-primary btn-lg"
+              >
+                Start Your Journey
                 <ArrowRight size={18} />
               </button>
               <button
                 onClick={() => router.push("/chat")}
-                style={{
-                  padding: "15px 32px", borderRadius: 28,
-                  background: "none", fontSize: 16, fontWeight: 500,
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  color: "#9d8a96", cursor: "pointer"
-                }}>
-                Try anonymously
+                className="btn btn-secondary btn-lg"
+                style={{ gap: 10 }}
+              >
+                Try Anonymously
               </button>
+            </div>
+
+            {/* Social proof */}
+            <div style={{ display: "flex", gap: 32, alignItems: "center", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                {/* Avatar stack */}
+                <div style={{ display: "flex" }}>
+                  {["😊", "🙂", "😄"].map((emoji, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        width: 34,
+                        height: 34,
+                        borderRadius: "50%",
+                        background: i === 0 ? "var(--primary-subtle)" : i === 1 ? "var(--accent-coral-subtle)" : "var(--accent-blue-subtle)",
+                        border: "2px solid var(--bg-main)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 16,
+                        marginLeft: i > 0 ? -10 : 0,
+                        position: "relative",
+                        zIndex: 3 - i,
+                      }}
+                    >
+                      {emoji}
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: 14, color: "var(--text-primary)" }}>
+                    Built for Africa
+                  </div>
+                  <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
+                    Nigeria & beyond
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <div style={{
+                  width: 36, height: 36, borderRadius: "50%",
+                  background: "var(--primary-subtle)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                }}>
+                  <Shield size={16} color="var(--primary)" />
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: 14, color: "var(--text-primary)" }}>
+                    Private & Secure
+                  </div>
+                  <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
+                    Your data is always protected
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
 
-          {/* Chat preview */}
+          {/* RIGHT — Illustration + Phone mockup */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.3 }}
-            className="chat-card"
-            style={{
-              background: "#1c1018",
-              border: "1px solid rgba(233,196,106,0.1)",
-              borderRadius: 20, padding: 24,
-              maxWidth: 440, margin: "0 auto 80px",
-              boxShadow: "0 0 40px rgba(201,24,74,0.1)"
-            }}>
+            className="hero-right"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, delay: 0.2 }}
+            style={{ position: "relative" }}
+          >
+            {/* Hero illustration */}
+            <div style={{ position: "relative", width: "100%", maxWidth: 460 }}>
+              <Image
+                src="/hero-illustration.png"
+                alt="Person relaxing with MindEase"
+                width={460}
+                height={460}
+                style={{ width: "100%", height: "auto", objectFit: "contain" }}
+                priority
+              />
 
-            {/* MindEase message */}
-            <div style={{
-              display: "flex", alignItems: "flex-start",
-              gap: 10, marginBottom: 16
-            }}>
-              <div style={{
-                width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-                display: "flex", alignItems: "center",
-                justifyContent: "center", fontSize: 16
-              }}>🧠</div>
-              <div style={{
-                background: "#231520", padding: "12px 16px",
-                borderRadius: "14px 14px 14px 2px",
-                fontSize: 14, color: "#e8d5da", lineHeight: 1.6,
-                border: "1px solid rgba(255,255,255,0.04)", textAlign: "left"
-              }}>
-                Hey, I'm really glad you're here. What's on your mind today? 💛
-              </div>
-            </div>
+              {/* Floating phone mockup */}
+              <motion.div
+                className="phone-mockup"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.7 }}
+              >
+                {/* Phone header */}
+                <div style={{
+                  display: "flex", alignItems: "center", justifyContent: "space-between",
+                  marginBottom: 12,
+                }}>
+                  <div>
+                    <div style={{ fontSize: 11, color: "var(--text-muted)" }}>Good morning,</div>
+                    <div style={{ fontSize: 16, fontWeight: 700, fontFamily: "var(--font-accent)", color: "var(--text-primary)" }}>
+                      Muhammad 👋
+                    </div>
+                  </div>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: "50%",
+                    background: "linear-gradient(135deg, var(--primary), var(--accent-teal))",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    fontSize: 14,
+                  }}>😊</div>
+                </div>
 
-            {/* User message */}
-            <div style={{
-              display: "flex", alignItems: "flex-start",
-              gap: 10, justifyContent: "flex-end"
-            }}>
-              <div style={{
-                background: "linear-gradient(135deg,#6b0f2a,#7d5a1a)",
-                padding: "12px 16px",
-                borderRadius: "14px 14px 2px 14px",
-                fontSize: 14, color: "#fce4ec", lineHeight: 1.6,
-                border: "1px solid rgba(201,24,74,0.2)", textAlign: "left"
-              }}>
-                I've been feeling really overwhelmed lately...
-              </div>
-              <div style={{
-                width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                background: "#231520",
-                display: "flex", alignItems: "center",
-                justifyContent: "center", fontSize: 16
-              }}>😔</div>
+                {/* Mood question */}
+                <div style={{
+                  fontSize: 12, fontWeight: 600, color: "var(--text-secondary)",
+                  marginBottom: 8,
+                }}>How are you feeling today?</div>
+
+                {/* Mood emojis */}
+                <div style={{
+                  display: "flex", gap: 8, marginBottom: 14,
+                  justifyContent: "space-between",
+                }}>
+                  {["😄", "🙂", "😐", "😔", "😢"].map((e, i) => (
+                    <div key={i} style={{
+                      width: 36, height: 36, borderRadius: 10,
+                      background: i === 0 ? "var(--primary-subtle)" : "var(--bg-soft)",
+                      border: i === 0 ? "1.5px solid var(--primary)" : "1px solid var(--border-light)",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      fontSize: 18,
+                    }}>{e}</div>
+                  ))}
+                </div>
+
+                {/* Quick actions */}
+                <div style={{
+                  fontSize: 12, fontWeight: 600, color: "var(--text-secondary)",
+                  marginBottom: 8,
+                }}>Quick Actions</div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
+                  {[
+                    { icon: "💬", label: "Chat", bg: "var(--primary-subtle)" },
+                    { icon: "📖", label: "Journal", bg: "var(--accent-blue-subtle)" },
+                    { icon: "📊", label: "Mood", bg: "var(--accent-coral-subtle)" },
+                    { icon: "🌙", label: "Relax", bg: "var(--accent-teal-subtle)" },
+                  ].map((item) => (
+                    <div key={item.label} style={{
+                      display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
+                      padding: "8px 4px", borderRadius: 10,
+                      background: item.bg,
+                    }}>
+                      <span style={{ fontSize: 18 }}>{item.icon}</span>
+                      <span style={{ fontSize: 9, fontWeight: 600, color: "var(--text-secondary)" }}>{item.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
+      </section>
 
-        {/* Features */}
-        <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 16px" }}>
+      {/* ─── Features Section ─── */}
+      <section id="features" style={{ padding: "80px 24px 80px", textAlign: "center", position: "relative", zIndex: 1 }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}>
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            {/* Decorative leaf */}
+            <div style={{ fontSize: 24, marginBottom: 8 }}>🌿</div>
             <h2 style={{
-              fontSize: 36, fontWeight: 800, marginBottom: 12,
-              color: "#fce4ec", textAlign: "center"
+              fontSize: 38,
+              fontFamily: "var(--font-heading)",
+              fontWeight: 400,
+              marginBottom: 14,
+              color: "var(--text-primary)",
             }}>
-              Everything you need to feel{" "}
-              <span style={{
-                background: "linear-gradient(135deg,#ff8fa3,#e9c46a)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent"
-              }}>better</span>
+              Everything you need for a{" "}
+              <span className="gradient-text">healthier mind</span>
             </h2>
             <p style={{
-              color: "#9d8a96", textAlign: "center",
-              marginBottom: 48, fontSize: 16
+              color: "var(--text-secondary)",
+              marginBottom: 56,
+              fontSize: 17,
+              maxWidth: 500,
+              margin: "0 auto 56px",
+              lineHeight: 1.7,
             }}>
               Built specifically for students and young adults across Africa
             </p>
           </motion.div>
 
-          <div className="features-grid">
+          <div className="features-row">
             {features.map((f, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }}
-               style={{
-                background: "#1c1018",
-                border: "1px solid rgba(233,196,106,0.08)",
-                borderRadius: 16,
-                width: "100%",
-                height: 220,
-                display: "flex",
-               flexDirection: "column",
-               justifyContent: "flex-end",
-               padding: 24,
-               transition: "all 0.3s ease"
-}}>
-                <div style={{
-                  width: 44, height: 44, borderRadius: 12,
-                  background: f.color, color: f.iconColor,
-                  display: "flex", alignItems: "center",
-                  justifyContent: "center", marginBottom: 14,
-                  flexShrink: 0
-                }}>
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                viewport={{ once: true }}
+                className="card card-hover"
+                style={{
+                  padding: 28,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  textAlign: "center",
+                  gap: 14,
+                  cursor: "default",
+                }}
+              >
+                <div
+                  className="icon-circle icon-circle-lg"
+                  style={{
+                    background: f.bg,
+                    color: f.color,
+                    border: `1px solid ${f.color}18`,
+                  }}
+                >
                   {f.icon}
                 </div>
                 <h3 style={{
-                  fontSize: 15, fontWeight: 700,
-                  color: "#fce4ec", marginBottom: 6
+                  fontSize: 16, fontWeight: 700,
+                  color: "var(--text-primary)",
+                  fontFamily: "var(--font-accent)",
                 }}>
                   {f.title}
                 </h3>
                 <p style={{
-                  fontSize: 13, color: "#9d8a96", lineHeight: 1.65
+                  fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.65,
                 }}>
                   {f.desc}
                 </p>
@@ -314,60 +364,135 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section style={{ padding: "60px 24px 80px", textAlign: "center" }}>
+      {/* ─── How It Works ─── */}
+      <section id="how-it-works" style={{ padding: "40px 24px 80px", position: "relative", zIndex: 1 }}>
+        <div style={{ maxWidth: 900, margin: "0 auto" }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            style={{ textAlign: "center", marginBottom: 56 }}
+          >
+            <h2 style={{
+              fontSize: 38,
+              fontFamily: "var(--font-heading)",
+              fontWeight: 400,
+              marginBottom: 14,
+              color: "var(--text-primary)",
+            }}>
+              How it{" "}
+              <span className="gradient-text">works</span>
+            </h2>
+            <p style={{ color: "var(--text-secondary)", fontSize: 17 }}>
+              Three simple steps to a calmer you
+            </p>
+          </motion.div>
+
+          <div style={{ display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>
+            {[
+              { step: "01", title: "Sign up for free", desc: "Create your account in seconds — or continue anonymously.", icon: "🌱" },
+              { step: "02", title: "Talk, write, or reflect", desc: "Chat with MindEase, journal your thoughts, or track your mood.", icon: "💬" },
+              { step: "03", title: "Feel better over time", desc: "Build awareness, discover patterns, and find your calm.", icon: "🌿" },
+            ].map((s, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                viewport={{ once: true }}
+                className="card"
+                style={{
+                  padding: 32, flex: "1 1 260px",
+                  maxWidth: 280, textAlign: "center",
+                }}
+              >
+                <div style={{ fontSize: 40, marginBottom: 16 }}>{s.icon}</div>
+                <div style={{
+                  fontSize: 12, fontWeight: 700, color: "var(--primary)",
+                  marginBottom: 8, fontFamily: "var(--font-accent)",
+                  letterSpacing: "1px",
+                }}>STEP {s.step}</div>
+                <h3 style={{
+                  fontSize: 18, fontWeight: 600,
+                  color: "var(--text-primary)", marginBottom: 8,
+                  fontFamily: "var(--font-accent)",
+                }}>{s.title}</h3>
+                <p style={{
+                  fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.65,
+                }}>{s.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── CTA Section ─── */}
+      <section style={{ padding: "40px 24px 80px", textAlign: "center", position: "relative", zIndex: 1 }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          className="cta-card"
+          viewport={{ once: true }}
+          className="card"
           style={{
             maxWidth: 560, margin: "0 auto",
-            padding: "60px 40px", borderRadius: 24,
-            background: "linear-gradient(135deg,#1c0d14,#1a1008)",
-            border: "1px solid rgba(201,24,74,0.15)",
-            boxShadow: "0 0 60px rgba(201,24,74,0.08)"
-          }}>
-          <h2 className="cta-title" style={{
-            fontSize: 36, fontWeight: 800,
-            color: "#fce4ec", marginBottom: 14
+            padding: "64px 48px", borderRadius: "var(--radius-xl)",
+            boxShadow: "var(--shadow-lg)",
+            position: "relative", overflow: "hidden",
+            background: "linear-gradient(135deg, #FFFFFF 0%, rgba(45, 139, 95, 0.04) 100%)",
+            border: "1px solid rgba(45, 139, 95, 0.12)",
+          }}
+        >
+          {/* Decorative */}
+          <div style={{
+            position: "absolute", top: -40, right: -40,
+            width: 160, height: 160, borderRadius: "50%",
+            background: "rgba(45, 139, 95, 0.06)", filter: "blur(40px)",
+            pointerEvents: "none",
+          }} />
+
+          <div style={{ fontSize: 40, marginBottom: 16 }}>🌿</div>
+          <h2 style={{
+            fontSize: 38,
+            fontFamily: "var(--font-heading)",
+            fontWeight: 400,
+            color: "var(--text-primary)",
+            marginBottom: 14,
+            position: "relative",
           }}>
             Ready to feel{" "}
-            <span style={{
-              background: "linear-gradient(135deg,#ff8fa3,#e9c46a)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent"
-            }}>lighter?</span>
+            <span className="gradient-text">lighter?</span>
           </h2>
           <p style={{
-            color: "#9d8a96", marginBottom: 36,
-            fontSize: 15, lineHeight: 1.7
+            color: "var(--text-secondary)",
+            marginBottom: 36,
+            fontSize: 16, lineHeight: 1.75,
+            position: "relative",
           }}>
             Join people who found a safe space to breathe, talk, and reset.
           </p>
           <button
             onClick={() => router.push("/signup")}
-            style={{
-              padding: "16px 44px", borderRadius: 28,
-              fontSize: 16, fontWeight: 700,
-              background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-              color: "white", border: "none", cursor: "pointer",
-              boxShadow: "0 8px 24px rgba(201,24,74,0.3)"
-            }}>
+            className="btn btn-primary btn-lg"
+            style={{ position: "relative" }}
+          >
             Start for free — no card needed
           </button>
         </motion.div>
       </section>
 
-      {/* Footer */}
+      {/* ─── Footer ─── */}
       <footer style={{
-        padding: "24px 32px", textAlign: "center",
-        borderTop: "1px solid rgba(255,255,255,0.04)",
-        color: "#4a3a42", fontSize: 13
+        padding: "28px 32px",
+        textAlign: "center",
+        borderTop: "1px solid var(--border-subtle)",
+        color: "var(--text-muted)",
+        fontSize: 13,
+        position: "relative",
+        zIndex: 1,
       }}>
-        <p>🧠 MindEase — Breathe. Talk. Reset.</p>
+        <p>🌿 MindEase — Breathe. Talk. Grow.</p>
         <p style={{ marginTop: 4 }}>Built with ❤️ for Nigeria and Africa</p>
       </footer>
-
     </main>
   );
 }

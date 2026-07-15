@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 export default function LoginPage() {
@@ -30,214 +30,282 @@ export default function LoginPage() {
     }
 
     router.push("/dashboard");
-    setLoading(false);
   }
 
   async function handleGoogleLogin() {
     await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/chat` }
+      options: { redirectTo: `${window.location.origin}/dashboard` }
     });
   }
 
   return (
     <main style={{
-      background: "#12090f", minHeight: "100vh",
-      display: "flex", alignItems: "center",
-      justifyContent: "center", padding: 24
+      background: "var(--bg-main)", minHeight: "100vh",
+      display: "flex", position: "relative", overflow: "hidden",
     }}>
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        style={{ width: "100%", maxWidth: 420 }}>
+      {/* Decorative blobs */}
+      <div className="blob blob-green" style={{ width: 400, height: 400, top: -100, right: -100 }} />
+      <div className="blob blob-sage" style={{ width: 300, height: 300, bottom: -80, left: "30%" }} />
 
-        {/* Back button */}
-        <button
-          onClick={() => router.push("/")}
-          style={{
-            display: "flex", alignItems: "center", gap: 8,
-            background: "none", border: "none", cursor: "pointer",
-            color: "#9d8a96", fontSize: 14, marginBottom: 32, padding: 0
-          }}>
-          <ArrowLeft size={16} />
-          Back to home
-        </button>
-
-        {/* Card */}
+      {/* Left illustration area — desktop only */}
+      <div className="split-illustration" style={{
+        flex: 1,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 40,
+        position: "relative",
+        overflow: "hidden",
+      }}>
         <div style={{
-          background: "#1c1018",
-          border: "1px solid rgba(233,196,106,0.1)",
-          borderRadius: 24, padding: 40,
-          boxShadow: "0 0 60px rgba(201,24,74,0.08)"
-        }}>
+          position: "absolute", inset: 0,
+          background: "linear-gradient(135deg, rgba(45, 139, 95, 0.04), rgba(58, 186, 180, 0.04))",
+        }} />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          style={{
+            textAlign: "center",
+            position: "relative",
+            zIndex: 1,
+            maxWidth: 360,
+          }}
+        >
+          <motion.div
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            style={{ fontSize: 80, marginBottom: 28 }}
+          >
+            🌿
+          </motion.div>
+          <h2 style={{
+            fontFamily: "var(--font-heading)",
+            fontSize: 32,
+            fontWeight: 400,
+            color: "var(--text-primary)",
+            marginBottom: 12,
+            lineHeight: 1.3,
+          }}>
+            Welcome back to your safe space
+          </h2>
+          <p style={{
+            color: "var(--text-secondary)",
+            fontSize: 16,
+            lineHeight: 1.7,
+          }}>
+            We&apos;re glad you&apos;re here. Take a breath — you&apos;re exactly where you need to be.
+          </p>
+        </motion.div>
+      </div>
 
-          {/* Logo */}
-          <div style={{ textAlign: "center", marginBottom: 32 }}>
-            <div style={{
-              width: 52, height: 52, borderRadius: 14, margin: "0 auto 12px",
-              background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-              display: "flex", alignItems: "center",
-              justifyContent: "center", fontSize: 24
-            }}>🧠</div>
-            <h1 style={{
-              fontSize: 22, fontWeight: 700,
-              color: "#fce4ec", marginBottom: 6
-            }}>
-              Welcome back
-            </h1>
-            <p style={{ color: "#9d8a96", fontSize: 14 }}>
-              Good to see you again 💛
-            </p>
-          </div>
-
-          {/* Google button */}
+      {/* Right form area */}
+      <div style={{
+        flex: 1,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 24,
+        position: "relative",
+        zIndex: 1,
+      }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          style={{ width: "100%", maxWidth: 420 }}
+        >
+          {/* Back button */}
           <button
-            onClick={handleGoogleLogin}
-            style={{
-              width: "100%", padding: "12px 20px",
-              borderRadius: 12, marginBottom: 20,
-              background: "#231520",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "#fce4ec", fontSize: 14, fontWeight: 500,
-              cursor: "pointer", display: "flex",
-              alignItems: "center", justifyContent: "center", gap: 10
-            }}>
-            <svg width="18" height="18" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-            </svg>
-            Continue with Google
+            onClick={() => router.push("/")}
+            className="btn btn-ghost btn-sm"
+            style={{ marginBottom: 28, padding: "8px 0" }}
+          >
+            <ArrowLeft size={16} />
+            Back to home
           </button>
 
-          {/* Divider */}
-          <div style={{
-            display: "flex", alignItems: "center",
-            gap: 12, marginBottom: 20
+          {/* Card */}
+          <div className="card" style={{
+            padding: 40,
+            borderRadius: "var(--radius-xl)",
+            boxShadow: "var(--shadow-lg)",
           }}>
-            <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.06)" }} />
-            <span style={{ color: "#6b5a63", fontSize: 12 }}>or</span>
-            <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.06)" }} />
-          </div>
-
-          {/* Form */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-
-            <div>
-              <label style={{
-                display: "block", color: "#9d8a96",
-                fontSize: 13, marginBottom: 6
-              }}>Email</label>
-              <input
-                type="email"
-                placeholder="your@email.com"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-              />
+            {/* Logo */}
+            <div style={{ textAlign: "center", marginBottom: 32 }}>
+              <div style={{
+                width: 54, height: 54, borderRadius: 16, margin: "0 auto 14px",
+                background: "linear-gradient(135deg, var(--primary), var(--accent-teal))",
+                display: "flex", alignItems: "center",
+                justifyContent: "center",
+                boxShadow: "0 8px 24px rgba(45, 139, 95, 0.2)",
+              }}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89-.63.89-.3A17 17 0 0 0 17 8z" />
+                  <path d="M2 2c5 5 9.03 9.97 12 18" />
+                </svg>
+              </div>
+              <h1 style={{
+                fontSize: 24,
+                fontFamily: "var(--font-heading)",
+                fontWeight: 400,
+                color: "var(--text-primary)",
+                marginBottom: 6,
+              }}>
+                Welcome back
+              </h1>
+              <p style={{ color: "var(--text-secondary)", fontSize: 14 }}>
+                Good to see you again 🌿
+              </p>
             </div>
 
-            <div>
-              <label style={{
-                display: "block", color: "#9d8a96",
-                fontSize: 13, marginBottom: 6
-              }}>Password</label>
-              <div style={{ position: "relative" }}>
+            {/* Google button */}
+            <button
+              onClick={handleGoogleLogin}
+              className="btn btn-secondary"
+              style={{
+                width: "100%",
+                marginBottom: 22,
+                gap: 10,
+                fontSize: 14,
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              Continue with Google
+            </button>
+
+            {/* Divider */}
+            <div style={{
+              display: "flex", alignItems: "center",
+              gap: 12, marginBottom: 22
+            }}>
+              <div style={{ flex: 1, height: 1, background: "var(--border-light)" }} />
+              <span style={{ color: "var(--text-muted)", fontSize: 12 }}>or</span>
+              <div style={{ flex: 1, height: 1, background: "var(--border-light)" }} />
+            </div>
+
+            {/* Form */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <div>
+                <label style={{
+                  display: "block", color: "var(--text-secondary)",
+                  fontSize: 13, fontWeight: 500, marginBottom: 6
+                }}>Email</label>
                 <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Your password"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  style={{ paddingRight: 44 }}
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
                 />
-                <button
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    position: "absolute", right: 14, top: "50%",
-                    transform: "translateY(-50%)",
-                    background: "none", border: "none",
-                    cursor: "pointer", color: "#6b5a63"
-                  }}>
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </div>
+
+              <div>
+                <label style={{
+                  display: "block", color: "var(--text-secondary)",
+                  fontSize: 13, fontWeight: 500, marginBottom: 6
+                }}>Password</label>
+                <div style={{ position: "relative" }}>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Your password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    style={{ paddingRight: 44 }}
+                  />
+                  <button
+                    onClick={() => setShowPassword(!showPassword)}
+                    style={{
+                      position: "absolute", right: 14, top: "50%",
+                      transform: "translateY(-50%)",
+                      background: "none", border: "none",
+                      cursor: "pointer", color: "var(--text-muted)"
+                    }}
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Forgot password */}
+              <div style={{ textAlign: "right", marginTop: -8 }}>
+                <button style={{
+                  background: "none", border: "none",
+                  cursor: "pointer", color: "var(--primary)", fontSize: 13,
+                  fontWeight: 500,
+                }}>
+                  Forgot password?
                 </button>
               </div>
-            </div>
 
-            {/* Forgot password */}
-            <div style={{ textAlign: "right", marginTop: -8 }}>
-              <button style={{
-                background: "none", border: "none",
-                cursor: "pointer", color: "#ff8fa3", fontSize: 13
-              }}>
-                Forgot password?
+              {/* Error */}
+              {error && (
+                <p style={{
+                  color: "var(--accent-coral)", fontSize: 13,
+                  background: "var(--accent-coral-subtle)",
+                  border: "1px solid rgba(232, 115, 74, 0.15)",
+                  padding: "10px 14px", borderRadius: "var(--radius-sm)",
+                }}>
+                  {error}
+                </p>
+              )}
+
+              {/* Submit */}
+              <button
+                onClick={handleLogin}
+                disabled={loading}
+                className="btn btn-primary"
+                style={{
+                  width: "100%",
+                  marginTop: 4,
+                }}
+              >
+                {loading ? "Signing in..." : "Sign in"}
               </button>
             </div>
 
-            {/* Error */}
-            {error && (
-              <p style={{
-                color: "#ff8fa3", fontSize: 13,
-                background: "rgba(201,24,74,0.1)",
-                padding: "10px 14px", borderRadius: 8
-              }}>
-                {error}
-              </p>
-            )}
+            {/* Signup link */}
+            <p style={{
+              textAlign: "center", marginTop: 26,
+              color: "var(--text-secondary)", fontSize: 14,
+            }}>
+              Don&apos;t have an account?{" "}
+              <button
+                onClick={() => router.push("/signup")}
+                style={{
+                  background: "none", border: "none",
+                  cursor: "pointer", color: "var(--primary)",
+                  fontSize: 14, fontWeight: 600,
+                }}
+              >
+                Sign up free
+              </button>
+            </p>
 
-            {/* Submit */}
-            <button
-              onClick={handleLogin}
-              disabled={loading}
-              style={{
-                width: "100%", padding: "14px",
-                borderRadius: 12, marginTop: 4,
-                background: loading
-                  ? "#2d1520"
-                  : "linear-gradient(135deg,#c9184a,#e9c46a)",
-                color: loading ? "#6b5a63" : "white",
-                border: "none", cursor: loading ? "not-allowed" : "pointer",
-                fontSize: 15, fontWeight: 600,
-                boxShadow: loading ? "none" : "0 8px 24px rgba(201,24,74,0.3)"
-              }}>
-              {loading ? "Signing in..." : "Sign in"}
-            </button>
+            {/* Anonymous */}
+            <p style={{
+              textAlign: "center", marginTop: 12,
+              color: "var(--text-muted)", fontSize: 13,
+            }}>
+              <button
+                onClick={() => router.push("/chat")}
+                style={{
+                  background: "none", border: "none",
+                  cursor: "pointer", color: "var(--text-muted)",
+                  fontSize: 13, textDecoration: "underline",
+                }}
+              >
+                Continue anonymously instead
+              </button>
+            </p>
           </div>
-
-          {/* Signup link */}
-          <p style={{
-            textAlign: "center", marginTop: 24,
-            color: "#6b5a63", fontSize: 14
-          }}>
-            Don't have an account?{" "}
-            <button
-              onClick={() => router.push("/signup")}
-              style={{
-                background: "none", border: "none",
-                cursor: "pointer", color: "#ff8fa3",
-                fontSize: 14, fontWeight: 500
-              }}>
-              Sign up free
-            </button>
-          </p>
-
-          {/* Anonymous */}
-          <p style={{
-            textAlign: "center", marginTop: 12,
-            color: "#6b5a63", fontSize: 13
-          }}>
-            <button
-              onClick={() => router.push("/chat")}
-              style={{
-                background: "none", border: "none",
-                cursor: "pointer", color: "#6b5a63",
-                fontSize: 13, textDecoration: "underline"
-              }}>
-              Continue anonymously instead
-            </button>
-          </p>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </main>
   );
 }

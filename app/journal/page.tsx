@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Plus, BookOpen, Trash2, X } from "lucide-react";
+import { ArrowLeft, Plus, Trash2, X, Feather } from "lucide-react";
+import BottomNav from "../components/BottomNav";
 
 interface Entry {
   id: string;
@@ -20,12 +21,15 @@ export default function JournalPage() {
   const [saving, setSaving] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<Entry | null>(null);
-  const [aiInsight, setAiInsight] = useState("");
 
-  // Load entries from localStorage for now
+  // Load entries from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem("mindease_journal");
-    if (saved) setEntries(JSON.parse(saved));
+    try {
+      const saved = localStorage.getItem("mindease_journal");
+      if (saved) setEntries(JSON.parse(saved));
+    } catch {
+      localStorage.removeItem("mindease_journal");
+    }
   }, []);
 
   function saveEntries(newEntries: Entry[]) {
@@ -95,34 +99,41 @@ export default function JournalPage() {
 
   return (
     <main style={{
-      background: "#12090f", minHeight: "100vh"
+      background: "var(--bg-main)", minHeight: "100vh",
+      position: "relative", overflow: "hidden",
+      paddingBottom: 120,
     }}>
+      {/* Decorative blobs */}
+      <div className="blob blob-teal" style={{ width: 300, height: 300, top: -80, right: -80 }} />
+      <div className="blob blob-green" style={{ width: 250, height: 250, bottom: 200, left: -60 }} />
 
       {/* Header */}
       <div style={{
-        padding: "16px 20px",
+        padding: "14px 20px",
         display: "flex", alignItems: "center",
         justifyContent: "space-between",
-        borderBottom: "1px solid rgba(233,196,106,0.06)",
+        borderBottom: "1px solid var(--border-subtle)",
         position: "sticky", top: 0, zIndex: 10,
-        background: "rgba(18,9,15,0.95)",
-        backdropFilter: "blur(16px)"
+        background: "rgba(245, 247, 245, 0.9)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <button
             onClick={() => router.push("/dashboard")}
-            style={{
-              background: "none", border: "none",
-              cursor: "pointer", color: "#9d8a96",
-              display: "flex", alignItems: "center", padding: 4
-            }}>
-            <ArrowLeft size={20} />
+            className="btn btn-icon"
+            style={{ width: 36, height: 36, borderRadius: 10 }}
+          >
+            <ArrowLeft size={18} />
           </button>
           <div>
             <h1 style={{
-              fontSize: 18, fontWeight: 700, color: "#fce4ec"
+              fontSize: 18,
+              fontFamily: "var(--font-heading)",
+              fontWeight: 400,
+              color: "var(--text-primary)",
             }}>My Journal</h1>
-            <p style={{ fontSize: 12, color: "#6b5a63" }}>
+            <p style={{ fontSize: 12, color: "var(--text-muted)" }}>
               {entries.length} {entries.length === 1 ? "entry" : "entries"}
             </p>
           </div>
@@ -130,51 +141,50 @@ export default function JournalPage() {
 
         <button
           onClick={() => setWriting(true)}
-          style={{
-            display: "flex", alignItems: "center", gap: 6,
-            background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-            border: "none", cursor: "pointer",
-            color: "white", fontSize: 13, fontWeight: 600,
-            padding: "8px 16px", borderRadius: 20,
-            boxShadow: "0 4px 16px rgba(201,24,74,0.3)"
-          }}>
-          <Plus size={16} />
+          className="btn btn-primary btn-sm"
+        >
+          <Feather size={14} />
           New entry
         </button>
       </div>
 
-      <div style={{ maxWidth: 600, margin: "0 auto", padding: "20px 16px" }}>
+      <div className="container-narrow" style={{ paddingTop: 20, position: "relative", zIndex: 1 }}>
 
         {/* Empty state */}
         {entries.length === 0 && !writing && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            style={{ textAlign: "center", paddingTop: 80 }}>
-            <div style={{ fontSize: 56, marginBottom: 16 }}>📖</div>
+            style={{ textAlign: "center", paddingTop: 80 }}
+          >
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              style={{ fontSize: 64, marginBottom: 20 }}
+            >
+              📖
+            </motion.div>
             <h2 style={{
-              fontSize: 20, fontWeight: 700,
-              color: "#fce4ec", marginBottom: 8
+              fontSize: 24,
+              fontFamily: "var(--font-heading)",
+              fontWeight: 400,
+              color: "var(--text-primary)",
+              marginBottom: 10,
             }}>
               Your journal is empty
             </h2>
             <p style={{
-              color: "#9d8a96", fontSize: 15,
+              color: "var(--text-secondary)", fontSize: 16,
               lineHeight: 1.7, marginBottom: 28,
-              maxWidth: 300, margin: "0 auto 28px"
+              maxWidth: 300, margin: "0 auto 28px",
             }}>
               Writing helps you understand yourself better.
-              Start with how you're feeling right now.
+              Start with how you&apos;re feeling right now.
             </p>
             <button
               onClick={() => setWriting(true)}
-              style={{
-                background: "linear-gradient(135deg,#c9184a,#e9c46a)",
-                border: "none", cursor: "pointer",
-                color: "white", fontSize: 15, fontWeight: 600,
-                padding: "13px 28px", borderRadius: 20,
-                boxShadow: "0 8px 24px rgba(201,24,74,0.3)"
-              }}>
+              className="btn btn-primary"
+            >
               Write your first entry ✍️
             </button>
           </motion.div>
@@ -187,17 +197,21 @@ export default function JournalPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
+              className="card"
               style={{
-                background: "#1c1018",
-                border: "1px solid rgba(233,196,106,0.1)",
-                borderRadius: 18, padding: 20, marginBottom: 20
-              }}>
-
+                padding: 24, marginBottom: 20,
+                borderRadius: "var(--radius-xl)",
+                boxShadow: "var(--shadow-lg)",
+              }}
+            >
               <div style={{
                 display: "flex", alignItems: "center",
-                justifyContent: "space-between", marginBottom: 14
+                justifyContent: "space-between", marginBottom: 16,
               }}>
-                <div style={{ color: "#9d8a96", fontSize: 13 }}>
+                <div style={{
+                  color: "var(--text-secondary)", fontSize: 13,
+                  fontWeight: 500,
+                }}>
                   {new Date().toLocaleDateString("en-US", {
                     weekday: "long", month: "long", day: "numeric"
                   })}
@@ -207,11 +221,10 @@ export default function JournalPage() {
                     setWriting(false);
                     setContent("");
                   }}
-                  style={{
-                    background: "none", border: "none",
-                    cursor: "pointer", color: "#6b5a63"
-                  }}>
-                  <X size={18} />
+                  className="btn btn-icon"
+                  style={{ width: 32, height: 32, borderRadius: 8 }}
+                >
+                  <X size={16} />
                 </button>
               </div>
 
@@ -223,20 +236,20 @@ export default function JournalPage() {
                 style={{
                   width: "100%", minHeight: 200,
                   background: "none", border: "none",
-                  color: "#fce4ec", fontSize: 15,
+                  color: "var(--text-primary)", fontSize: 16,
                   lineHeight: 1.75, resize: "none",
                   outline: "none", fontFamily: "inherit",
-                  placeholder: "#6b5a63"
+                  padding: 0,
                 }}
               />
 
               <div style={{
                 display: "flex", alignItems: "center",
                 justifyContent: "space-between",
-                paddingTop: 14,
-                borderTop: "1px solid rgba(255,255,255,0.04)"
+                paddingTop: 16,
+                borderTop: "1px solid var(--border-subtle)",
               }}>
-                <span style={{ color: "#4a3a42", fontSize: 12 }}>
+                <span style={{ color: "var(--text-muted)", fontSize: 12 }}>
                   {getWordCount(content)} words
                 </span>
 
@@ -246,27 +259,15 @@ export default function JournalPage() {
                       setWriting(false);
                       setContent("");
                     }}
-                    style={{
-                      padding: "9px 18px", borderRadius: 12,
-                      background: "none",
-                      border: "1px solid rgba(255,255,255,0.06)",
-                      color: "#9d8a96", cursor: "pointer", fontSize: 13
-                    }}>
+                    className="btn btn-ghost btn-sm"
+                  >
                     Cancel
                   </button>
                   <button
                     onClick={saveEntry}
                     disabled={saving || !content.trim()}
-                    style={{
-                      padding: "9px 20px", borderRadius: 12,
-                      background: content.trim() && !saving
-                        ? "linear-gradient(135deg,#c9184a,#e9c46a)"
-                        : "#2d1520",
-                      border: "none",
-                      color: content.trim() && !saving ? "white" : "#6b5a63",
-                      cursor: content.trim() && !saving ? "pointer" : "not-allowed",
-                      fontSize: 13, fontWeight: 600
-                    }}>
+                    className="btn btn-primary btn-sm"
+                  >
                     {saving ? "Saving..." : analyzing ? "Analyzing..." : "Save entry ✓"}
                   </button>
                 </div>
@@ -276,39 +277,38 @@ export default function JournalPage() {
         </AnimatePresence>
 
         {/* Entries list */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {entries.map((entry, i) => (
             <motion.div
               key={entry.id}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
+              className="card card-hover"
               style={{
-                background: "#1c1018",
-                border: "1px solid rgba(233,196,106,0.06)",
-                borderRadius: 16, padding: 20,
+                padding: 22,
+                borderRadius: "var(--radius-lg)",
                 cursor: "pointer",
-                transition: "all 0.2s ease"
               }}
               onClick={() => setSelectedEntry(
                 selectedEntry?.id === entry.id ? null : entry
-              )}>
-
+              )}
+            >
               {/* Entry header */}
               <div style={{
                 display: "flex", alignItems: "flex-start",
-                justifyContent: "space-between", marginBottom: 10
+                justifyContent: "space-between", marginBottom: 12,
               }}>
                 <div>
                   <div style={{
-                    color: "#fce4ec", fontSize: 13,
-                    fontWeight: 600, marginBottom: 2
+                    color: "var(--text-primary)", fontSize: 14,
+                    fontWeight: 600, marginBottom: 2,
+                    fontFamily: "var(--font-accent)",
                   }}>
                     {formatDate(entry.created_at)}
                   </div>
-                  <div style={{ color: "#4a3a42", fontSize: 11 }}>
-                    {formatTime(entry.created_at)} ·{" "}
-                    {getWordCount(entry.content)} words
+                  <div style={{ color: "var(--text-muted)", fontSize: 12 }}>
+                    {formatTime(entry.created_at)} · {getWordCount(entry.content)} words
                   </div>
                 </div>
                 <button
@@ -316,23 +316,24 @@ export default function JournalPage() {
                     e.stopPropagation();
                     deleteEntry(entry.id);
                   }}
+                  className="btn btn-icon"
                   style={{
-                    background: "none", border: "none",
-                    cursor: "pointer", color: "#4a3a42",
-                    padding: 4, transition: "color 0.2s"
-                  }}>
-                  <Trash2 size={15} />
+                    width: 32, height: 32, borderRadius: 8,
+                    color: "var(--text-muted)",
+                  }}
+                >
+                  <Trash2 size={14} />
                 </button>
               </div>
 
               {/* Preview text */}
               <p style={{
-                color: "#9d8a96", fontSize: 14,
+                color: "var(--text-secondary)", fontSize: 15,
                 lineHeight: 1.65,
                 display: "-webkit-box",
                 WebkitLineClamp: selectedEntry?.id === entry.id ? undefined : 3,
                 WebkitBoxOrient: "vertical",
-                overflow: selectedEntry?.id === entry.id ? "visible" : "hidden"
+                overflow: selectedEntry?.id === entry.id ? "visible" : "hidden",
               }}>
                 {entry.content}
               </p>
@@ -346,23 +347,26 @@ export default function JournalPage() {
                     exit={{ opacity: 0, height: 0 }}
                     style={{
                       marginTop: 16, padding: "14px 16px",
-                      background: "rgba(201,24,74,0.08)",
-                      border: "1px solid rgba(201,24,74,0.15)",
-                      borderRadius: 12
-                    }}>
+                      background: "var(--primary-subtle)",
+                      border: "1px solid rgba(45, 139, 95, 0.15)",
+                      borderRadius: "var(--radius-md)",
+                    }}
+                  >
                     <div style={{
                       display: "flex", alignItems: "center", gap: 6,
-                      marginBottom: 8
+                      marginBottom: 8,
                     }}>
-                      <span style={{ fontSize: 14 }}>🧠</span>
+                      <span style={{ fontSize: 14 }}>🌿</span>
                       <span style={{
-                        color: "#ff8fa3", fontSize: 12, fontWeight: 600
+                        color: "var(--primary)", fontSize: 12,
+                        fontWeight: 600, fontFamily: "var(--font-accent)",
                       }}>
                         MindEase insight
                       </span>
                     </div>
                     <p style={{
-                      color: "#e8d5da", fontSize: 13, lineHeight: 1.65
+                      color: "var(--text-primary)", fontSize: 13,
+                      lineHeight: 1.65,
                     }}>
                       {entry.ai_summary}
                     </p>
@@ -372,7 +376,8 @@ export default function JournalPage() {
 
               {/* Expand hint */}
               <div style={{
-                marginTop: 10, color: "#4a3a42", fontSize: 11
+                marginTop: 12, color: "var(--text-muted)", fontSize: 12,
+                fontWeight: 500,
               }}>
                 {selectedEntry?.id === entry.id ? "↑ Tap to collapse" : "↓ Tap to expand"}
               </div>
@@ -380,6 +385,8 @@ export default function JournalPage() {
           ))}
         </div>
       </div>
+
+      <BottomNav />
     </main>
   );
 }
