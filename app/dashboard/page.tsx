@@ -106,7 +106,7 @@ export default function DashboardPage() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="card card-hover card-interactive"
+          className="card card-hover card-interactive mood-checkin-strip"
           style={{
             padding: "18px 22px",
             marginBottom: 20,
@@ -114,6 +114,8 @@ export default function DashboardPage() {
             alignItems: "center",
             justifyContent: "space-between",
             borderRadius: "var(--radius-lg)",
+            flexWrap: "wrap",
+            gap: 12,
           }}
           onClick={() => router.push("/mood")}
         >

@@ -540,6 +540,7 @@ input::placeholder, textarea::placeholder {
   gap: 24px;
 }
 
+/* ─── Tablet (≤1024px) ─── */
 @media (max-width: 1024px) {
   .hero-split {
     grid-template-columns: 1fr;
@@ -561,6 +562,7 @@ input::placeholder, textarea::placeholder {
   }
 }
 
+/* ─── Small Tablet (≤900px) ─── */
 @media (max-width: 900px) {
   .features-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -571,6 +573,44 @@ input::placeholder, textarea::placeholder {
   }
 }
 
+/* ─── Mobile (≤768px) ─── */
+@media (max-width: 768px) {
+  /* Show hamburger, hide desktop nav */
+  .nav-hamburger {
+    display: flex !important;
+  }
+
+  .nav-links-desktop {
+    display: none !important;
+  }
+
+  .nav-actions-desktop {
+    display: none !important;
+  }
+
+  /* Bottom nav adjustments */
+  .bottom-nav {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    width: auto;
+    border-radius: 22px;
+    padding: 4px 6px;
+  }
+
+  .bottom-nav-item {
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+
+  /* Hero adjustments */
+  .hero-right {
+    max-height: 280px;
+  }
+}
+
+/* ─── Small Mobile (≤560px) ─── */
 @media (max-width: 560px) {
   .features-grid {
     grid-template-columns: 1fr;
@@ -602,8 +642,31 @@ input::placeholder, textarea::placeholder {
     display: none !important;
   }
 
-  .nav-links {
-    display: none !important;
+  /* Bottom nav compact */
+  .bottom-nav {
+    gap: 2px;
+  }
+
+  .bottom-nav-item {
+    padding: 6px 10px;
+    font-size: 9px;
+    gap: 1px;
+  }
+
+  .container-narrow {
+    padding: 0 16px;
+  }
+}
+
+/* ─── Extra Small Mobile (≤400px) ─── */
+@media (max-width: 400px) {
+  .hero-title {
+    font-size: 30px !important;
+  }
+
+  .btn-lg {
+    padding: 14px 28px !important;
+    font-size: 15px !important;
   }
 }
 
