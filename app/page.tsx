@@ -6,7 +6,7 @@ import Image from "next/image";
 import {
   MessageCircle, BarChart2, BookOpen,
   Moon, Shield, ArrowRight, Heart,
-  Smile, Frown, Meh, SmilePlus, Leaf
+  BookMarked, Target, GraduationCap, Lightbulb
 } from "lucide-react";
 import Navbar from "./components/Navbar";
 
@@ -17,35 +17,56 @@ export default function LandingPage() {
     {
       icon: <MessageCircle size={22} />,
       title: "AI Chat Support",
-      desc: "Talk to our AI companion anytime you need someone to listen.",
+      desc: "Talk to Gemma 4 anytime — a caring companion for your mental wellbeing.",
       color: "var(--primary)",
       bg: "var(--primary-subtle)",
     },
     {
       icon: <BarChart2 size={22} />,
       title: "Mood Tracking",
-      desc: "Track your mood daily and discover patterns over time.",
+      desc: "Log daily moods and let AI surface patterns and wellbeing insights.",
       color: "var(--accent-coral)",
       bg: "var(--accent-coral-subtle)",
     },
     {
       icon: <BookOpen size={22} />,
-      title: "Journal",
-      desc: "Write your thoughts and reflect on your feelings privately.",
+      title: "AI Journal",
+      desc: "Write privately. Gemma analyzes trends, triggers, and positive habits.",
       color: "var(--accent-blue)",
       bg: "var(--accent-blue-subtle)",
     },
     {
-      icon: <Moon size={22} />,
-      title: "Guided Relaxation",
-      desc: "Breathing exercises, meditations and tools to help you relax.",
+      icon: <BookMarked size={22} />,
+      title: "Study Planner",
+      desc: "Input exams and deadlines — Gemma builds your personalized study schedule.",
+      color: "var(--accent-teal)",
+      bg: "var(--accent-teal-subtle)",
+    },
+    {
+      icon: <Lightbulb size={22} />,
+      title: "Note Summarizer",
+      desc: "Paste lecture notes and get summaries, flashcards, and a quiz in seconds.",
       color: "var(--accent-pink)",
       bg: "var(--accent-pink-subtle)",
     },
     {
+      icon: <Target size={22} />,
+      title: "Goal Coach",
+      desc: "Set academic and wellbeing goals. Gemma tracks progress and coaches you.",
+      color: "var(--accent-coral)",
+      bg: "var(--accent-coral-subtle)",
+    },
+    {
+      icon: <GraduationCap size={22} />,
+      title: "Campus Guide",
+      desc: "Find counseling, libraries, scholarships, and emergency contacts on campus.",
+      color: "var(--accent-blue)",
+      bg: "var(--accent-blue-subtle)",
+    },
+    {
       icon: <Shield size={22} />,
-      title: "Private & Secure",
-      desc: "Your data is always protected. Anonymous usage supported.",
+      title: "100% Offline AI",
+      desc: "Powered by Gemma 4 running locally on your device. Zero data leaves your machine.",
       color: "var(--accent-teal)",
       bg: "var(--accent-teal-subtle)",
     },
@@ -106,9 +127,9 @@ export default function LandingPage() {
               marginBottom: 36,
               maxWidth: 440,
             }}>
-              MindEase is your AI companion for better mental wellbeing.
-              Chat, track your mood, journal your thoughts and
-              build healthy habits — anytime, anywhere.
+              MindEase is your AI-powered student wellbeing & academic success companion.
+              Powered by Google Gemma 4 — running fully offline on your device.
+              Chat, journal, plan your studies, and grow — anytime, anywhere.
             </p>
 
             {/* CTAs */}
@@ -468,7 +489,7 @@ export default function LandingPage() {
             fontSize: 16, lineHeight: 1.75,
             position: "relative",
           }}>
-            Join people who found a safe space to breathe, talk, and reset.
+              Join students who found a safe space to breathe, study smarter, and grow.
           </p>
           <button
             onClick={() => router.push("/signup")}
@@ -490,8 +511,8 @@ export default function LandingPage() {
         position: "relative",
         zIndex: 1,
       }}>
-        <p>🌿 MindEase — Breathe. Talk. Grow.</p>
-        <p style={{ marginTop: 4 }}>Built with ❤️ for Nigeria and Africa</p>
+        <p>🌿 MindEase — Breathe. Study. Grow.</p>
+        <p style={{ marginTop: 4 }}>Powered by Google Gemma 4 · Built for Nigerian & African students</p>
       </footer>
     </main>
   );

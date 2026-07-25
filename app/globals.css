@@ -763,5 +763,185 @@ input::placeholder, textarea::placeholder {
   padding: 0 24px;
 }
 
+/* ─── Decorative Blobs ─── */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.blob-green {
+  background: radial-gradient(circle, rgba(45, 139, 95, 0.12) 0%, rgba(45, 139, 95, 0.04) 70%);
+}
+
+.blob-sage {
+  background: radial-gradient(circle, rgba(123, 174, 142, 0.10) 0%, rgba(123, 174, 142, 0.03) 70%);
+}
+
+.blob-teal {
+  background: radial-gradient(circle, rgba(58, 186, 180, 0.10) 0%, rgba(58, 186, 180, 0.03) 70%);
+}
+
+.blob-blue {
+  background: radial-gradient(circle, rgba(74, 144, 217, 0.10) 0%, rgba(74, 144, 217, 0.03) 70%);
+}
+
+.blob-coral {
+  background: radial-gradient(circle, rgba(232, 115, 74, 0.09) 0%, rgba(232, 115, 74, 0.03) 70%);
+}
+
+.blob-pink {
+  background: radial-gradient(circle, rgba(212, 104, 140, 0.09) 0%, rgba(212, 104, 140, 0.03) 70%);
+}
+
 .text-center { text-align: center; }
 .text-left { text-align: left; }
+
+/* ─── New features: extended features-row ─── */
+@media (min-width: 769px) {
+  .features-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ─── Goal progress bar ─── */
+.goal-progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.goal-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ─── Chip (quick question) ─── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+  box-shadow: var(--shadow-xs);
+}
+
+.chip:hover {
+  background: var(--accent-blue-subtle);
+  color: var(--accent-blue);
+  border-color: rgba(74, 144, 217, 0.3);
+}
+
+/* ─── Tab bar ─── */
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(245, 247, 245, 0.9);
+}
+
+.tab-item {
+  flex: 1;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* ─── Wellbeing score ring ─── */
+.wellbeing-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Stats card ─── */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─── Blob coral / pink additions ─── */
+.blob-coral {
+  background: rgba(232, 115, 74, 0.08);
+}
+
+.blob-pink {
+  background: rgba(212, 104, 140, 0.08);
+}
+
+/* ─── Range input global styling ─── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-soft);
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(45, 139, 95, 0.3);
+  border: 2px solid white;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(45, 139, 95, 0.3);
+  border: 2px solid white;
+}
+
+/* ─── More sheet responsive ─── */
+@media (max-width: 400px) {
+  .bottom-nav-item span {
+    display: none;
+  }
+  .bottom-nav-item {
+    padding: 10px 12px;
+  }
+}

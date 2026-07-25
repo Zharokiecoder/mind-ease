@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# temp scratch media
+*TEMP*
+*.mp3
+*.wav
+*.ps1

@@ -1,34 +1,22 @@
-import Groq from "groq-sdk";
 import { NextRequest, NextResponse } from "next/server";
+import { askGemma } from "@/lib/gemma";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const SYSTEM = `You are a warm, emotionally intelligent AI reading someone's private journal entry.
+Give a short, genuine insight (2-3 sentences max) about what they wrote.
+Be warm, specific, and human — not generic.
+Notice emotions, patterns, or themes in what they've shared.
+Never be preachy or give unsolicited advice.
+Talk directly to them like a caring friend who just read their entry.
+You are powered by Google Gemma 4, running privately on their device.`;
 
 export async function POST(req: NextRequest) {
   try {
     const { content } = await req.json();
 
-    const response = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      messages: [
-        {
-          role: "system",
-          content: `You are a warm, emotionally intelligent companion reading someone's private journal entry.
-          Give a short, genuine insight (2-3 sentences max) about what they wrote.
-          Be warm, specific, and human — not generic.
-          Notice patterns, emotions, or themes.
-          Never be preachy or give advice unless asked.
-          Talk directly to them like a caring friend who just read their entry.`
-        },
-        {
-          role: "user",
-          content: `Here's my journal entry:\n\n${content}`
-        }
-      ],
-      temperature: 0.8,
-      max_tokens: 150
-    });
-
-    const insight = response.choices[0].message.content;
+    const insight = await askGemma(
+      `Here's my journal entry:\n\n${content}`,
+      SYSTEM
+    );
     return NextResponse.json({ insight });
 
   } catch (error) {
