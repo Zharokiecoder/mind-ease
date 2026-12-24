@@ -14,14 +14,21 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   async function handleSignup() {
     setLoading(true);
     setError("");
+    setNotice("");
 
+    const displayName = username.trim() || email.split("@")[0];
     const { data, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        data: { username: displayName },
+        emailRedirectTo: `${window.location.origin}/dashboard`,
+      },
     });
 
     if (signUpError) {
@@ -30,23 +37,30 @@ export default function SignupPage() {
       return;
     }
 
-    if (data.user) {
-      // Create profile
+    if (data.user && data.session) {
+      // Save profile when table exists (ignore missing table errors on fresh projects)
       await supabase.from("profiles").insert({
         id: data.user.id,
-        username: username || email.split("@")[0],
+        username: displayName,
       });
       router.push("/dashboard");
+      return;
+    }
+
+    if (data.user) {
+      setNotice("Account created! Check your email to confirm your account, then sign in.");
     }
 
     setLoading(false);
   }
 
   async function handleGoogleLogin() {
-    await supabase.auth.signInWithOAuth({
+    setError("");
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/dashboard` }
     });
+    if (oauthError) setError(oauthError.message);
   }
 
   return (
@@ -264,6 +278,18 @@ export default function SignupPage() {
                   padding: "10px 14px", borderRadius: "var(--radius-sm)",
                 }}>
                   {error}
+                </p>
+              )}
+
+              {/* Confirmation notice */}
+              {notice && (
+                <p style={{
+                  color: "var(--primary)", fontSize: 13,
+                  background: "var(--primary-subtle)",
+                  border: "1px solid rgba(45, 139, 95, 0.2)",
+                  padding: "10px 14px", borderRadius: "var(--radius-sm)",
+                }}>
+                  {notice}
                 </p>
               )}
 

@@ -88,7 +88,7 @@ export default function GoalsPage() {
       const data = await res.json();
       setCoaching(prev => ({ ...prev, [goal.id]: data.coaching || "Could not get coaching right now." }));
     } catch {
-      setCoaching(prev => ({ ...prev, [goal.id]: "Make sure Ollama is running and try again." }));
+      setCoaching(prev => ({ ...prev, [goal.id]: "Could not get coaching right now. Please try again." }));
     }
     setLoadingCoach(null);
   }
@@ -112,7 +112,7 @@ export default function GoalsPage() {
           </button>
           <div>
             <h1 style={{ fontSize: 18, fontFamily: "var(--font-heading)", fontWeight: 400, color: "var(--text-primary)" }}>Goal & Habit Coach</h1>
-            <p style={{ fontSize: 12, color: "var(--text-muted)" }}>AI-powered by Gemma 4 • on-device</p>
+            <p style={{ fontSize: 12, color: "var(--text-muted)" }}>AI-powered goal & habit coaching</p>
           </div>
         </div>
         <button onClick={() => setShowForm(true)} className="btn btn-primary btn-sm" style={{ gap: 6 }}>
@@ -160,7 +160,7 @@ export default function GoalsPage() {
                 </div>
 
                 <input type="date" value={newDate} onChange={e => setNewDate(e.target.value)} style={{ fontSize: 14, padding: "12px 14px", borderRadius: "var(--radius-md)" }} />
-                <textarea value={newNote} onChange={e => setNewNote(e.target.value)} placeholder="Any context? (optional — helps Gemma coach you better)" rows={2} style={{ fontSize: 14, padding: "12px 14px", borderRadius: "var(--radius-md)", resize: "none" }} />
+                <textarea value={newNote} onChange={e => setNewNote(e.target.value)} placeholder="Any context? (optional — helps your coach guide you better)" rows={2} style={{ fontSize: 14, padding: "12px 14px", borderRadius: "var(--radius-md)", resize: "none" }} />
 
                 <div style={{ display: "flex", gap: 10 }}>
                   <button onClick={() => setShowForm(false)} className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: "center" }}>Cancel</button>
@@ -177,7 +177,7 @@ export default function GoalsPage() {
             <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} style={{ fontSize: 60, marginBottom: 20 }}>🎯</motion.div>
             <h2 style={{ fontSize: 22, fontFamily: "var(--font-heading)", fontWeight: 400, color: "var(--text-primary)", marginBottom: 10 }}>No goals yet</h2>
             <p style={{ color: "var(--text-secondary)", fontSize: 15, lineHeight: 1.7, marginBottom: 28, maxWidth: 280, margin: "0 auto 28px" }}>
-              Set your first academic or wellbeing goal and let Gemma coach you towards it.
+              Set your first academic or wellbeing goal and get personalized AI coaching towards it.
             </p>
             <button onClick={() => setShowForm(true)} className="btn btn-primary">Add your first goal 🎯</button>
           </motion.div>
@@ -277,9 +277,9 @@ export default function GoalsPage() {
                         }}
                       >
                         {isLoadingThis ? (
-                          <><motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}><Sparkles size={14} /></motion.div> Gemma is thinking...</>
+                          <><motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}><Sparkles size={14} /></motion.div> Thinking...</>
                         ) : (
-                          <><Sparkles size={14} /> {coachingText ? "Get new coaching" : "Ask Gemma for coaching"}</>
+                          <><Sparkles size={14} /> {coachingText ? "Get new coaching" : "Ask Coach for guidance"}</>
                         )}
                       </button>
 
@@ -295,7 +295,7 @@ export default function GoalsPage() {
                           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
                             <Target size={13} color={cat.color} />
                             <span style={{ fontSize: 11, fontWeight: 700, color: cat.color, fontFamily: "var(--font-accent)" }}>
-                              Gemma&apos;s Coaching
+                              AI Coaching
                             </span>
                           </div>
                           <p style={{ fontSize: 13, color: "var(--text-primary)", lineHeight: 1.65 }}>{coachingText}</p>

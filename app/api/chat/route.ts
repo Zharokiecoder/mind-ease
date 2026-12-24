@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { chatWithGemma } from "@/lib/gemma";
+import { chatWithGroq } from "@/lib/groq";
 
 const SYSTEM_PROMPT = `You are MindEase, a caring AI companion built for students — especially Nigerian and African university students. You understand the pressures of academic life, exams, deadlines, financial stress, and social challenges on campus.
 
@@ -31,23 +31,22 @@ LANGUAGES:
 RULES:
 - Never use bullet points in responses
 - Never ask more than one question per message
-- Never write more than 4 sentences unless conversation calls for it
-- Powered by Google Gemma 4 — running locally and privately on-device`;
+- Never write more than 4 sentences unless conversation calls for it`;
 
 export async function POST(req: NextRequest) {
   try {
     const { messages } = await req.json();
 
-    const reply = await chatWithGemma(messages, SYSTEM_PROMPT);
+    const reply = await chatWithGroq(messages, SYSTEM_PROMPT, {
+      temperature: 0.85,
+      maxTokens: 1024,
+    });
     return NextResponse.json({ reply });
 
   } catch (error) {
     console.error("Chat error:", error);
-    const isOllamaDown = error instanceof Error && error.message.includes("ECONNREFUSED");
     return NextResponse.json(
-      { reply: isOllamaDown
-          ? "⚠️ Gemma isn't running. Please start Ollama: run `ollama serve` in your terminal, then try again."
-          : "Sorry, something went wrong. Try again? 💛" },
+      { reply: "Sorry, something went wrong. Try again? 💛" },
       { status: 500 }
     );
   }

@@ -4,15 +4,12 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
-  MessageCircle, BarChart2, BookOpen, Moon, Sparkles,
-  BookMarked, Target, GraduationCap, Lightbulb, Calendar
+  MessageCircle, BarChart2, BookOpen, Moon, Sparkles, Target
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 import Navbar from "../components/Navbar";
 import BottomNav from "../components/BottomNav";
-
-interface Deadline { name: string; examDate: string; }
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -22,7 +19,6 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [aiTip, setAiTip] = useState("");
   const [tipLoading, setTipLoading] = useState(false);
-  const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   const [moodScore, setMoodScore] = useState<number | null>(null);
 
   const fetchDailyTip = useCallback(async (hour: number, mood?: number) => {
@@ -69,18 +65,6 @@ export default function DashboardPage() {
         const moods = JSON.parse(savedMoods);
         if (moods.length > 0) setMoodScore(moods[moods.length - 1].value);
       }
-      // Upcoming deadlines from study planner
-      const savedPlan = localStorage.getItem("mindease_study_plan");
-      if (savedPlan) {
-        const planData = JSON.parse(savedPlan);
-        if (planData.courses) {
-          const upcoming = planData.courses
-            .filter((c: Deadline) => c.examDate && new Date(c.examDate) >= new Date())
-            .sort((a: Deadline, b: Deadline) => new Date(a.examDate).getTime() - new Date(b.examDate).getTime())
-            .slice(0, 3);
-          setDeadlines(upcoming);
-        }
-      }
     } catch { /* ignore */ }
 
     fetchDailyTip(hour);
@@ -99,19 +83,16 @@ export default function DashboardPage() {
     );
   }
 
-  const username = user?.email?.split("@")[0] || "Friend";
+  const username = user?.user_metadata?.username || user?.email?.split("@")[0] || "Friend";
   const moodEmojis = ["", "😢", "😔", "😐", "🙂", "😄"];
   const wellbeingScore = moodScore ? Math.round((moodScore / 5) * 100) : null;
 
   const features = [
     { icon: <MessageCircle size={20} />, label: "AI Chat", sub: "Talk to MindEase", path: "/chat", color: "var(--primary)", bg: "var(--primary-subtle)", border: "rgba(45,139,95,0.15)", wide: true },
     { icon: <BarChart2 size={20} />, label: "Mood Tracker", sub: "Log how you feel", path: "/mood", color: "var(--accent-coral)", bg: "var(--accent-coral-subtle)", border: "rgba(232,115,74,0.15)", wide: false },
-    { icon: <BookOpen size={20} />, label: "Journal", sub: "Write privately", path: "/journal", color: "var(--accent-blue)", bg: "var(--accent-blue-subtle)", border: "rgba(74,144,217,0.15)", wide: false },
-    { icon: <BookMarked size={20} />, label: "Study Planner", sub: "AI schedule", path: "/study-planner", color: "var(--accent-teal)", bg: "var(--accent-teal-subtle)", border: "rgba(58,186,180,0.15)", wide: false },
-    { icon: <Lightbulb size={20} />, label: "Note Summarizer", sub: "Flash cards & quiz", path: "/notes", color: "var(--accent-pink)", bg: "var(--accent-pink-subtle)", border: "rgba(212,104,140,0.15)", wide: false },
+    { icon: <BookOpen size={20} />, label: "Journal", sub: "Write & get insights", path: "/journal", color: "var(--accent-blue)", bg: "var(--accent-blue-subtle)", border: "rgba(74,144,217,0.15)", wide: false },
     { icon: <Target size={20} />, label: "Goal Coach", sub: "Track & be coached", path: "/goals", color: "var(--accent-coral)", bg: "var(--accent-coral-subtle)", border: "rgba(232,115,74,0.15)", wide: false },
-    { icon: <GraduationCap size={20} />, label: "Campus Guide", sub: "Find resources", path: "/campus", color: "var(--accent-blue)", bg: "var(--accent-blue-subtle)", border: "rgba(74,144,217,0.15)", wide: false },
-    { icon: <Moon size={20} />, label: "Late Night Mode", sub: "Can't sleep?", path: "/latenight", color: "var(--accent-teal)", bg: "var(--accent-teal-subtle)", border: "rgba(58,186,180,0.15)", wide: true },
+    { icon: <Moon size={20} />, label: "Late Night Mode", sub: "Can't sleep?", path: "/latenight", color: "var(--accent-teal)", bg: "var(--accent-teal-subtle)", border: "rgba(58,186,180,0.15)", wide: false },
   ];
 
   return (
@@ -137,34 +118,16 @@ export default function DashboardPage() {
         </motion.div>
 
         {/* Stats row */}
-        {(wellbeingScore !== null || deadlines.length > 0) && (
+        {wellbeingScore !== null && (
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
-            style={{ display: "grid", gridTemplateColumns: wellbeingScore !== null ? "1fr 1fr" : "1fr", gap: 12, marginBottom: 16 }}>
-            {wellbeingScore !== null && (
-              <div className="card" style={{ padding: "16px 18px", borderRadius: "var(--radius-lg)", display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ fontSize: 28 }}>{moodEmojis[moodScore || 3]}</div>
-                <div>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: "var(--text-muted)", fontFamily: "var(--font-accent)", marginBottom: 2 }}>WELLBEING</div>
-                  <div style={{ fontSize: 20, fontWeight: 700, color: "var(--primary)", fontFamily: "var(--font-accent)" }}>{wellbeingScore}%</div>
-                </div>
+            style={{ marginBottom: 16 }}>
+            <div className="card" style={{ padding: "16px 18px", borderRadius: "var(--radius-lg)", display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ fontSize: 28 }}>{moodEmojis[moodScore || 3]}</div>
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 600, color: "var(--text-muted)", fontFamily: "var(--font-accent)", marginBottom: 2 }}>WELLBEING</div>
+                <div style={{ fontSize: 20, fontWeight: 700, color: "var(--primary)", fontFamily: "var(--font-accent)" }}>{wellbeingScore}%</div>
               </div>
-            )}
-            {deadlines.length > 0 && (
-              <div className="card" style={{ padding: "16px 18px", borderRadius: "var(--radius-lg)" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
-                  <Calendar size={12} color="var(--accent-coral)" />
-                  <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-muted)", fontFamily: "var(--font-accent)" }}>UPCOMING EXAMS</span>
-                </div>
-                {deadlines.map((d, i) => (
-                  <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 3 }}>
-                    <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>{d.name}</span>
-                    <span style={{ color: "var(--accent-coral)", fontWeight: 600 }}>
-                      {new Date(d.examDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
+            </div>
           </motion.div>
         )}
 
@@ -197,7 +160,7 @@ export default function DashboardPage() {
             <Sparkles size={16} color="var(--primary)" />
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--primary)", fontFamily: "var(--font-accent)", marginBottom: 4, letterSpacing: "0.5px" }}>GEMMA 4 TIP FOR TODAY</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--primary)", fontFamily: "var(--font-accent)", marginBottom: 4, letterSpacing: "0.5px" }}>DAILY WELLBEING TIP</div>
             {tipLoading ? (
               <div style={{ display: "flex", gap: 5, alignItems: "center", height: 20 }}>
                 {[0, 1, 2].map(i => (

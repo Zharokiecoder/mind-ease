@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { askGemma } from "@/lib/gemma";
+import { askGroq } from "@/lib/groq";
 
 const SYSTEM = `You are a compassionate AI wellbeing analyst. You analyze a student's journal entries to find patterns and provide helpful insights.
 
@@ -34,12 +34,12 @@ export async function POST(req: NextRequest) {
       )
       .join("\n\n---\n\n");
 
-    const raw = await askGemma(
+    const raw = await askGroq(
       `Please analyze these journal entries:\n\n${entriesText}`,
       SYSTEM
     );
 
-    // Parse JSON from Gemma's response
+    // Parse JSON from Groq's response
     const jsonMatch = raw.match(/\{[\s\S]*\}/);
     if (!jsonMatch) throw new Error("No JSON in response");
     const analysis = JSON.parse(jsonMatch[0]);
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
       moodTrend: "Could not analyze entries right now.",
       triggers: [],
       habits: [],
-      weeklySummary: "Make sure Ollama is running and try again."
+      weeklySummary: "Please try again in a moment."
     }, { status: 500 });
   }
 }

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { askGemma } from "@/lib/gemma";
+import { askGroq } from "@/lib/groq";
 
 const SYSTEM = `You are a caring daily wellbeing coach for university students in Nigeria and Africa.
 Generate a single, specific, practical wellbeing tip for a student based on their time of day and current mood.
@@ -22,7 +22,7 @@ ${mood ? `Student's current mood: ${mood}` : ""}
 
 Generate a personalized wellbeing tip for this student right now.`;
 
-    const tip = await askGemma(prompt, SYSTEM);
+    const tip = await askGroq(prompt, SYSTEM);
     return NextResponse.json({ tip });
 
   } catch (error) {

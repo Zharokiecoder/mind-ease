@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { chatWithGemma } from "@/lib/gemma";
+import { chatWithGroq } from "@/lib/groq";
 
 const SYSTEM = `You are MindEase in Late Night Mode — a calm, gentle presence for a student who can't sleep.
 
@@ -20,13 +20,15 @@ RULES:
 - Keep responses short — 2-3 sentences max
 - Never use exclamation marks — too loud for night
 - No bullet points, no lists
-- End with a soft question or gentle statement
-- You run locally on their device — completely private`;
+- End with a soft question or gentle statement`;
 
 export async function POST(req: NextRequest) {
   try {
     const { messages } = await req.json();
-    const reply = await chatWithGemma(messages, SYSTEM);
+    const reply = await chatWithGroq(messages, SYSTEM, {
+      temperature: 0.8,
+      maxTokens: 1024,
+    });
     return NextResponse.json({ reply });
 
   } catch (error) {

@@ -2,22 +2,19 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Home, MessageCircle, BookMarked, Target, Grid3X3, X, BookOpen, BarChart2, Moon, Lightbulb, GraduationCap } from "lucide-react";
+import { Home, MessageCircle, Target, Grid3X3, X, BookOpen, BarChart2, Moon } from "lucide-react";
 import { useState } from "react";
 
 const MAIN_TABS = [
   { icon: Home, label: "Home", path: "/dashboard" },
   { icon: MessageCircle, label: "Chat", path: "/chat" },
-  { icon: BookMarked, label: "Study", path: "/study-planner" },
+  { icon: BookOpen, label: "Journal", path: "/journal" },
   { icon: Target, label: "Goals", path: "/goals" },
   { icon: Grid3X3, label: "More", path: "__more__" },
 ];
 
 const MORE_ITEMS = [
-  { icon: BookOpen, label: "Journal", path: "/journal", color: "var(--accent-blue)", bg: "var(--accent-blue-subtle)" },
   { icon: BarChart2, label: "Mood", path: "/mood", color: "var(--accent-coral)", bg: "var(--accent-coral-subtle)" },
-  { icon: Lightbulb, label: "Notes", path: "/notes", color: "var(--accent-pink)", bg: "var(--accent-pink-subtle)" },
-  { icon: GraduationCap, label: "Campus", path: "/campus", color: "var(--accent-teal)", bg: "var(--accent-teal-subtle)" },
   { icon: Moon, label: "Relax", path: "/latenight", color: "var(--accent-sage)", bg: "var(--accent-sage-subtle)" },
 ];
 
@@ -26,7 +23,6 @@ export default function BottomNav() {
   const pathname = usePathname();
   const [showMore, setShowMore] = useState(false);
 
-  const allPaths = [...MAIN_TABS.map(t => t.path), ...MORE_ITEMS.map(m => m.path)];
   const isMoreActive = MORE_ITEMS.some(m => m.path === pathname);
 
   return (

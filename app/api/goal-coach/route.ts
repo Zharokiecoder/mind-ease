@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { askGemma } from "@/lib/gemma";
+import { askGroq } from "@/lib/groq";
 
 const SYSTEM = `You are an empathetic AI goal coach for university students. You specialize in helping Nigerian and African students achieve their academic and personal wellbeing goals.
 
@@ -23,13 +23,13 @@ ${note ? `Additional context: ${note}` : ""}
 
 Please give me coaching on this goal.`;
 
-    const coaching = await askGemma(prompt, SYSTEM);
+    const coaching = await askGroq(prompt, SYSTEM);
     return NextResponse.json({ coaching });
 
   } catch (error) {
     console.error("Goal coach error:", error);
     return NextResponse.json(
-      { error: "Could not get coaching right now. Make sure Ollama is running." },
+      { error: "Could not get coaching right now. Please try again." },
       { status: 500 }
     );
   }

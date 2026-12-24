@@ -90,7 +90,7 @@ export default function JournalPage() {
       });
       const data = await res.json();
       setInsights(data);
-    } catch { setInsights({ moodTrend: "Could not analyze entries.", triggers: [], habits: [], weeklySummary: "Make sure Ollama is running." }); }
+    } catch { setInsights({ moodTrend: "Could not analyze entries.", triggers: [], habits: [], weeklySummary: "Please try again in a moment." }); }
     setInsightsLoading(false);
   }
 
@@ -219,7 +219,7 @@ export default function JournalPage() {
                         style={{ marginTop: 14, padding: "12px 14px", background: "var(--primary-subtle)", border: "1px solid rgba(45,139,95,0.15)", borderRadius: "var(--radius-md)" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
                           <span style={{ fontSize: 13 }}>🌿</span>
-                          <span style={{ color: "var(--primary)", fontSize: 11, fontWeight: 600, fontFamily: "var(--font-accent)" }}>Gemma 4 insight</span>
+                          <span style={{ color: "var(--primary)", fontSize: 11, fontWeight: 600, fontFamily: "var(--font-accent)" }}>AI insight</span>
                         </div>
                         <p style={{ color: "var(--text-primary)", fontSize: 13, lineHeight: 1.65 }}>{entry.ai_summary}</p>
                       </motion.div>
@@ -248,8 +248,8 @@ export default function JournalPage() {
                 {/* Analyze button */}
                 <div className="card" style={{ padding: "18px 20px", marginBottom: 20, borderRadius: "var(--radius-lg)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: 14, color: "var(--text-primary)", fontFamily: "var(--font-accent)", marginBottom: 3 }}>Gemma 4 Pattern Analysis</div>
-                    <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Analyzes your last {Math.min(entries.length, 10)} entries privately on-device</div>
+                    <div style={{ fontWeight: 600, fontSize: 14, color: "var(--text-primary)", fontFamily: "var(--font-accent)", marginBottom: 3 }}>AI Pattern Analysis</div>
+                    <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Analyzes your last {Math.min(entries.length, 10)} entries for trends & triggers</div>
                   </div>
                   <button onClick={analyzeJournal} disabled={insightsLoading} className="btn btn-primary btn-sm" style={{ gap: 6, flexShrink: 0 }}>
                     {insightsLoading ? (
@@ -262,7 +262,7 @@ export default function JournalPage() {
 
                 {!insights && !insightsLoading && (
                   <div style={{ textAlign: "center", paddingTop: 40, color: "var(--text-muted)", fontSize: 14 }}>
-                    Click &ldquo;Analyze my journal&rdquo; and Gemma 4 will find patterns in your entries.
+                    Click &ldquo;Analyze my journal&rdquo; and MindEase AI will find patterns in your entries.
                   </div>
                 )}
 
@@ -316,7 +316,7 @@ export default function JournalPage() {
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
                         <span style={{ fontSize: 18 }}>🌿</span>
                         <span style={{ fontWeight: 700, fontSize: 14, color: "var(--primary)", fontFamily: "var(--font-accent)" }}>Wellbeing Summary</span>
-                        <div className="badge badge-green" style={{ marginLeft: "auto", fontSize: 10 }}>Gemma 4</div>
+                        <div className="badge badge-green" style={{ marginLeft: "auto", fontSize: 10 }}>AI Insights</div>
                       </div>
                       <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.7 }}>{insights.weeklySummary}</p>
                     </motion.div>
